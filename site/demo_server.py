@@ -560,8 +560,8 @@ HTML_TEMPLATE = """
             <h2 style="margin-bottom: 25px; text-align: center; text-transform: uppercase; letter-spacing: 3px;">Interactive Mission Control</h2>
             <div class="controls">
                 <button onclick="generateRandomSample()" id="randomBtn">🎲 Generate Sample</button>
-                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">📁 Upload Data</button>
-                <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)">
+                <!--<button class="upload-btn" onclick="document.getElementById('fileInput').click()">📁 Upload Data</button>
+                <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)">-->
             </div>
 
             <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px;">

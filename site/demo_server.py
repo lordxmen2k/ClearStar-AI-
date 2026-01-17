@@ -212,14 +212,14 @@ HERO_TEMPLATE = """
             <a href="#about">Technology</a>
             <a href="#pricing">Licensing</a>
             <a href="#contact">Contact</a>
-            <a href="/clearstar/demo" class="btn-demo-nav">Launch Engine</a>
+            <a href="/demo" class="btn-demo-nav">Launch Engine</a>
         </div>
     </nav>
     <div class="section" id="home">
         <div class="hero-box">
             <h1 style="letter-spacing: 14px; text-transform: uppercase; font-size: clamp(2rem, 8vw, 3.8rem); margin:0;">CLEARSTAR</h1>
             <p style="font-weight: 700; letter-spacing: 3px; margin-top: 20px; text-transform: uppercase;">Orbital Signal Reconstruction | 0.064px Precision</p>
-            <a href="/clearstar/demo" class="btn-launch" style="margin-top: 40px;">Initialize Processing</a>
+            <a href="/demo" class="btn-launch" style="margin-top: 40px;">Initialize Processing</a>
         </div>
     </div>
 
@@ -352,7 +352,7 @@ HERO_TEMPLATE = """
             };
 
             try {
-                const response = await fetch('/clearstar/api/contact', {
+                const response = await fetch('/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -612,7 +612,7 @@ HTML_TEMPLATE = """
             document.getElementById('metrics').style.display = 'none';
 
             try {
-                const response = await fetch('/clearstar/api/random_sample', { method: 'POST' });
+                const response = await fetch('/api/random_sample', { method: 'POST' });
                 const data = await response.json();
                 
                 document.getElementById('noisyImage').src = 'data:image/png;base64,' + data.noisy;
@@ -646,7 +646,7 @@ HTML_TEMPLATE = """
             const formData = new FormData();
             formData.append('file', file);
             try {
-                const response = await fetch('/clearstar/api/upload', { method: 'POST', body: formData });
+                const response = await fetch('/api/upload', { method: 'POST', body: formData });
                 const data = await response.json();
                 
                 if (!response.ok) {
@@ -947,17 +947,17 @@ except Exception as e:
 # ------------------------------------------------------------------
 # ROUTES
 # ------------------------------------------------------------------
-@app.route('/clearstar/') 
+@app.route('/') 
 def hero(): 
     """Renders the Hero Landing Page""" 
     return render_template_string(HERO_TEMPLATE)
 
-@app.route('/clearstar/demo') 
+@app.route('/demo') 
 def demo(): 
     """Renders the Denoising Mission Control""" 
     return render_template_string(HTML_TEMPLATE)
 
-@app.route('/clearstar/api/random_sample', methods=['POST'])
+@app.route('/api/random_sample', methods=['POST'])
 def random_sample():
     """Generate and process a random star field"""
     with torch.no_grad():
@@ -988,7 +988,7 @@ def random_sample():
             'noise_report': f"Simulation: {noise_desc}"
         })
 
-@app.route('/clearstar/api/contact', methods=['POST'])
+@app.route('/api/contact', methods=['POST'])
 def handle_contact():
     data = request.json
     org = data.get('org')
@@ -1032,7 +1032,7 @@ def handle_contact():
         # but the terminal will show the error.
         return jsonify({'error': str(e)}), 500
 
-@app.route('/clearstar/api/upload', methods=['POST'])
+@app.route('/api/upload', methods=['POST'])
 def upload_image():
     # --- IP RATE LIMITING ---
     client_ip = request.remote_addr

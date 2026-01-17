@@ -212,15 +212,14 @@ HERO_TEMPLATE = """
             <a href="#about">Technology</a>
             <a href="#pricing">Licensing</a>
             <a href="#contact">Contact</a>
-            <a href="/demo" class="btn-demo-nav">Launch Engine</a>
+            <a href="/clearstar/demo" class="btn-demo-nav">Launch Engine</a>
         </div>
     </nav>
-
     <div class="section" id="home">
         <div class="hero-box">
             <h1 style="letter-spacing: 14px; text-transform: uppercase; font-size: clamp(2rem, 8vw, 3.8rem); margin:0;">CLEARSTAR</h1>
             <p style="font-weight: 700; letter-spacing: 3px; margin-top: 20px; text-transform: uppercase;">Orbital Signal Reconstruction | 0.064px Precision</p>
-            <a href="/demo" class="btn-launch" style="margin-top: 40px;">Initialize Processing</a>
+            <a href="/clearstar/demo" class="btn-launch" style="margin-top: 40px;">Initialize Processing</a>
         </div>
     </div>
 
@@ -353,7 +352,7 @@ HERO_TEMPLATE = """
             };
 
             try {
-                const response = await fetch('/api/contact', {
+                const response = await fetch('/clearstar/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -613,7 +612,7 @@ HTML_TEMPLATE = """
             document.getElementById('metrics').style.display = 'none';
 
             try {
-                const response = await fetch('/api/random_sample', { method: 'POST' });
+                const response = await fetch('/clearstar/api/random_sample', { method: 'POST' });
                 const data = await response.json();
                 
                 document.getElementById('noisyImage').src = 'data:image/png;base64,' + data.noisy;
@@ -647,7 +646,7 @@ HTML_TEMPLATE = """
             const formData = new FormData();
             formData.append('file', file);
             try {
-                const response = await fetch('/api/upload', { method: 'POST', body: formData });
+                const response = await fetch('/clearstar/api/upload', { method: 'POST', body: formData });
                 const data = await response.json();
                 
                 if (!response.ok) {
@@ -925,28 +924,40 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 model = StarDenoiserUNet().to(device)
 
 try:
-    checkpoint = torch.load('cubesat_model/cleanstar_v1.2_cubesat_optimized.pth', map_location=device, weights_only=False)
+    # Robust path handling for Linux Deployment
+    # Looks for ../cubesat_model/ relative to this script
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_path = os.path.join(base_dir, 'cubesat_model', 'cleanstar_v1.2_cubesat_optimized.pth')
+    
+    checkpoint = torch.load(model_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint['model_state_dict'], strict=False)
     model.eval()
-    print("✅ Model loaded successfully!")
+    print(f"✅ Model loaded successfully from {model_path}!")
 except Exception as e:
     print(f"⚠️ Could not load model: {e}")
-    print("   Demo will run with random weights (for testing UI only)")
+    # Try local fallback for dev environment
+    try:
+        checkpoint = torch.load('cubesat_model/cleanstar_v1.2_cubesat_optimized.pth', map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint['model_state_dict'], strict=False)
+        model.eval()
+        print("✅ Model loaded successfully (Local Fallback)!")
+    except:
+        print("   Demo will run with random weights (for testing UI only)")
 
 # ------------------------------------------------------------------
 # ROUTES
 # ------------------------------------------------------------------
-@app.route('/') 
+@app.route('/clearstar/') 
 def hero(): 
     """Renders the Hero Landing Page""" 
     return render_template_string(HERO_TEMPLATE)
 
-@app.route('/demo') 
+@app.route('/clearstar/demo') 
 def demo(): 
     """Renders the Denoising Mission Control""" 
     return render_template_string(HTML_TEMPLATE)
 
-@app.route('/api/random_sample', methods=['POST'])
+@app.route('/clearstar/api/random_sample', methods=['POST'])
 def random_sample():
     """Generate and process a random star field"""
     with torch.no_grad():
@@ -977,7 +988,7 @@ def random_sample():
             'noise_report': f"Simulation: {noise_desc}"
         })
 
-@app.route('/api/contact', methods=['POST'])
+@app.route('/clearstar/api/contact', methods=['POST'])
 def handle_contact():
     data = request.json
     org = data.get('org')
@@ -1021,7 +1032,7 @@ def handle_contact():
         # but the terminal will show the error.
         return jsonify({'error': str(e)}), 500
 
-@app.route('/api/upload', methods=['POST'])
+@app.route('/clearstar/api/upload', methods=['POST'])
 def upload_image():
     # --- IP RATE LIMITING ---
     client_ip = request.remote_addr

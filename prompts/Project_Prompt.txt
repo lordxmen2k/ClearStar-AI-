@@ -1,0 +1,77 @@
+You are tasked with developing a state-of-the-art AI-based system for satellite star tracking and 
+attitude determination. This system must handle real-world orbital conditions using NASA training data.
+
+## Primary Objectives:
+
+1. **High Dynamic Range Denoising**
+   - Remove shot noise, read noise, and dark current artifacts
+   - Handle cosmic ray strikes and single-event upsets
+   - Preserve star signal integrity across magnitude ranges (0-8 mag typically)
+   - Denoise while maintaining sub-pixel accuracy
+
+2. **Sub-Pixel Centroid Estimation**
+   - Achieve centroid accuracy <0.1 pixel RMS
+   - Implement multi-channel processing (if using RGB/multi-spectral sensors)
+   - Account for PSF (Point Spread Function) variations across FOV
+   - Handle partially saturated stars without bias
+
+3. **Robustness Against Orbital Visual Degradation**
+   Your model must handle:
+   - **Radiation damage**: hot pixels, stuck pixels, increased dark current
+   - **Stray light**: Sun, Earth albedo, Moon intrusion
+   - **Thermal variations**: sensor noise changes, dark frame drift
+   - **Attitude motion**: star trails, smearing during slew maneuvers
+   - **Optical degradation**: lens contamination, coating degradation
+   - **Blooming and saturation**: charge overflow from bright objects
+   - **Vignetting and flat-field variations**
+   - **Ghost images and lens flares**
+   - **Micrometeorite damage**: localized sensor defects
+   - **Proton bombardment**: temporary/permanent pixel damage (South Atlantic Anomaly)
+
+## Training Data Requirements:
+
+- **NASA datasets** (specify which: HST guide stars, ISS star trackers, Kepler/TESS, etc.)
+- Synthetic data augmentation for rare failure modes
+- Ground truth: astrometric catalogs (Gaia DR3, Hipparcos, Tycho-2)
+- Include degraded sensor simulations with known degradation parameters
+
+## Architecture Specifications:
+
+- Model type: [CNN/Transformer/Hybrid/Diffusion-based - specify preference]
+- Input: Raw sensor frames (specify bit depth, typical 10-16 bit)
+- Output channels:
+  1. Denoised image
+  2. Star centroid coordinates (sub-pixel x,y)
+  3. Confidence scores per detection
+  4. Image quality metrics (optional)
+
+## Performance Metrics:
+
+- Centroid accuracy (RMS error in pixels)
+- False positive/negative rates for star detection
+- Processing latency (real-time constraint: <100ms per frame typical)
+- Robustness scores across degradation scenarios
+- Magnitude limit (faintest detectable star)
+
+## Implementation Constraints:
+
+- On-orbit computational limits (specify: edge GPU/FPGA/rad-hard processor)
+- Power budget
+- Memory constraints
+- Must handle frame rates: [specify, typically 1-10 Hz]
+- Graceful degradation when confidence is low
+
+## Validation:
+
+- Cross-validate against flight-proven star tracker algorithms
+- Test against historical anomaly data from actual missions
+- Monte Carlo simulations with varying degradation parameters
+- Compare against physics-based processing pipelines
+
+Provide a complete solution including:
+- Data preprocessing pipeline
+- Model architecture with justification
+- Training strategy and loss functions
+- Post-processing for centroid refinement
+- Uncertainty quantification
+- Real-time deployment considerations

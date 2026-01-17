@@ -1,0 +1,45 @@
+# Ignore all files by default
+*
+
+# Allow directories so we can traverse them
+!*/
+
+# Allow Python source files
+!*.py
+!*.md
+!*.txt
+!*.html
+!*.css
+!*.js
+!*.json
+!LICENSE
+!.gitignore
+
+# Explicitly ignore heavy data/model formats (Redundant due to * but good for safety)
+*.pt
+*.pth
+*.onnx
+*.webp
+*.npy
+*.fits
+*.h5
+*.exr
+*.jpg
+*.png
+*.zip
+*.tar
+*.gz
+
+# Ignore system/environment folders even if they contain .py files
+__pycache__/
+*.py[cod]
+.env
+.venv
+env/
+venv/
+.idea/
+.vscode/
+.git/
+Backup/
+wandb/
+dist/

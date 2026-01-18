@@ -298,7 +298,7 @@ HERO_TEMPLATE = """
                 <ul class="features-list">
                     <li>Server-Side Processing</li>
                     <li>Archival Mission Recovery</li>
-                    <li>Standard API Access</li>
+                    <li>On-Premise Deployment</li>
                     <li>High Throughput Pipeline</li>
                 </ul>
                 <button class="btn-contract" onclick="selectTier('downlink')">Inquire</button>

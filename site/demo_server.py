@@ -341,7 +341,7 @@ HERO_TEMPLATE = """
         <div style="margin-bottom: 10px; font-size: 0.65rem; color: #51cf66; letter-spacing: 3px;">
             ● SYSTEM STATUS: ENCRYPTED & SECURE
         </div>
-        POWERED BY <span class="company-name">CENTROID AI | TICO INTERNET LLC</span> | CLEARSTAR v1.0
+        POWERED BY CENTROID AI | <span class="company-name">A Division of TICO INTERNET LLC</span> | CLEARSTAR SYSTEMS v1.0
     </footer>
 
     <script>
@@ -719,7 +719,7 @@ HTML_TEMPLATE = """
         <div style="margin-bottom: 10px; font-size: 0.65rem; color: #51cf66; letter-spacing: 3px;">
             ● SYSTEM STATUS: ENCRYPTED & SECURE
         </div>
-        POWERED BY <span class="company-name">CENTROID AI | A Division of TICO INTERNET LLC</span> | CLEARSTAR SYSTEMS v1.0
+        POWERED BY CENTROID AI | <span class="company-name">A Division of TICO INTERNET LLC</span> | CLEARSTAR SYSTEMS v1.0
     </footer>
 </body>
 </html>

@@ -146,7 +146,20 @@ HERO_TEMPLATE = """
         .features-list li::before { content: "✓"; color: #667eea; font-weight: bold; margin-right: 10px; }
 
         /* FORM */
-        form { max-width: 600px; width: 100%; display: flex; flex-direction: column; gap: 15px; }
+        .contact-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+        form { 
+            max-width: 600px; width: 100%; 
+            display: flex; flex-direction: column; gap: 15px;
+            
+            /* Glassy Style */
+            background: rgba(248, 249, 250, 0.7); 
+            padding: 40px; 
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
         input, select, textarea {
             padding: 15px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.2);
             background: rgba(255,255,255,0.8); font-family: inherit; font-size: 1rem;
@@ -216,7 +229,8 @@ HERO_TEMPLATE = """
             .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
             .price-card { padding: 30px 20px; }
             .price { font-size: 2.2rem; }
-            form { width: 100%; }
+            .price { font-size: 2.2rem; }
+            form { width: 100%; padding: 25px; }
             .contact-container { padding: 0 15px; }
             footer { padding: 40px 15px; }
         }

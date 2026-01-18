@@ -319,16 +319,16 @@ HERO_TEMPLATE = """
             </div>
 
             <div class="price-card">
-                <div class="tier-label">Defense / Gov</div>
-                <h3>CONSTELLATION</h3>
+                <div class="tier-label">Academic / Research</div>
+                <h3>OBSERVATORY</h3>
                 <div class="price">CONTACT</div>
                 <ul class="features-list">
-                    <li>Air-Gapped Deployment</li>
-                    <li>Rad-Hardened Logic Safety</li>
-                    <li>ITAR / Classified Compliance</li>
-                    <li>Source Code Escrow</li>
+                    <li>Multi-Instrument Support</li>
+                    <li>Raw FITS Data Export</li>
+                    <li>Custom Sensor Calibration</li>
+                    <li>Grant & Research Billing</li>
                 </ul>
-                <button class="btn-contract" onclick="selectTier('constellation')">Briefing</button>
+                <button class="btn-contract" onclick="selectTier('observatory')">Apply</button>
             </div>
         </div>
     </div>
@@ -343,7 +343,7 @@ HERO_TEMPLATE = """
                     <option value="" disabled selected>Select Licensing Track</option>
                     <option value="downlink">Downlink (Ground Station)</option>
                     <option value="orbital">Orbital (Flight Software)</option>
-                    <option value="constellation">Constellation (Defense/Gov)</option>
+                    <option value="observatory">Observatory (Academic/Research)</option>
                 </select>
                 <textarea id="contactDesc" rows="4" placeholder="Brief description of signal environment and hardware..."></textarea>
                 <button type="submit" class="btn-contract" id="submitBtn">Submit for Review</button>

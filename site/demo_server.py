@@ -42,6 +42,7 @@ HERO_TEMPLATE = """
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ClearStar AI | TICO INTERNET LLC</title>
     <style>
+        * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0; padding: 0; width: 100%;
@@ -118,7 +119,7 @@ HERO_TEMPLATE = """
 
         /* PRICING GRID */
         .pricing-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px; max-width: 1250px; width: 100%;
         }
 
@@ -201,6 +202,23 @@ HERO_TEMPLATE = """
             background: rgba(255, 107, 107, 0.15); 
             color: #ff6b6b; 
             border: 1px solid rgba(255, 107, 107, 0.5); 
+        }
+        
+        @media (max-width: 768px) {
+            nav { height: auto; padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 15px; }
+            nav a { font-size: 0.7rem; }
+            .btn-demo-nav { margin: 10px 0 0 0; width: 100%; text-align: center; display: block; }
+            .section { padding: 60px 15px; }
+            .hero-box { padding: 30px 20px; margin: 0 10px; }
+            h1 { letter-spacing: 4px !important; font-size: 2rem !important; }
+            .service-title { font-size: 1.2rem; margin-bottom: 30px; letter-spacing: 3px; }
+            .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+            .price-card { padding: 30px 20px; }
+            .price { font-size: 2.2rem; }
+            form { width: 100%; }
+            .contact-container { padding: 0 15px; }
+            footer { padding: 40px 15px; }
         }
     </style>
 </head>
@@ -410,6 +428,7 @@ HTML_TEMPLATE = """
             margin-bottom: 40px; 
             border: 1px solid rgba(0, 0, 0, 0.1);
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
 
         h1 {
@@ -417,6 +436,7 @@ HTML_TEMPLATE = """
             display: flex; align-items: center; justify-content: center; gap: 15px;
             color: #1a1c2c;
             text-transform: uppercase;
+            width: 100%; text-align: center; margin-top: 15px;
         }
 
         .ai-badge {
@@ -473,7 +493,7 @@ HTML_TEMPLATE = """
 
         /* Image Display */
         .image-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px; margin-top: 20px;
         }
 
@@ -538,12 +558,29 @@ HTML_TEMPLATE = """
             animation: spin 1s linear infinite; margin: 20px auto;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            header { padding: 30px 15px; margin-bottom: 20px; align-items: center; } 
+            h1 { flex-direction: column; font-size: 1.8rem; letter-spacing: 4px; gap: 10px; margin-top: 20px; }
+            .ai-badge { font-size: 0.6em; }
+            .stats { gap: 15px; margin-top: 20px; justify-content: center; text-align: center; width: 100%; }
+            .stat-value { font-size: 1.4em; }
+            .stat-label { font-size: 0.7em; }
+            .controls { flex-direction: column; gap: 10px; }
+            button { width: 100%; padding: 15px; }
+            .image-grid { grid-template-columns: 1fr; gap: 15px; }
+            .demo-section { padding: 20px 15px; }
+            .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .metric-value { font-size: 1.2em; }
+            .features { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <a href="/" style="float: left; text-decoration: none; color: #1a1c2c; font-weight: 800; font-size: 0.8rem; border: 1px solid #1a1c2c; padding: 5px 10px; border-radius: 4px;">← EXIT DEMO</a>
+            <a href="/" style="text-decoration: none; color: #1a1c2c; font-weight: 800; font-size: 0.8rem; border: 1px solid #1a1c2c; padding: 5px 10px; border-radius: 4px; align-self: flex-start;">← EXIT DEMO</a>
             <h1>CLEARSTAR <span class="ai-badge">AI</span></h1>
             <p class="subtitle">Orbital Signal Reconstruction Engine</p> 
             

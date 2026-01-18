@@ -292,42 +292,43 @@ HERO_TEMPLATE = """
         <h2 style="letter-spacing: 5px; text-transform: uppercase; text-align: center;color: #ffffff; font-weight: 900; text-shadow: 0 0 8px rgba(255,255,255,0.6);">Mission Licensing</h2>
         <div class="pricing-grid">            
             <div class="price-card">
-                <div class="tier-label">Institutional</div>
-                <h3>Observatory</h3>
+                <div class="tier-label">Ground Segment</div>
+                <h3>DOWNLINK</h3>
                 <div class="price">CONTACT</div>
                 <ul class="features-list">
-                    <li>Single Site Instrument License</li>
-                    <li>Archival Data Reconstruction</li>
-                    <li>0.05px Centroid Precision</li>
-                    <li>Standard API Integration</li>
+                    <li>Server-Side Processing</li>
+                    <li>Archival Mission Recovery</li>
+                    <li>Standard API Access</li>
+                    <li>~500ms Latency Target</li>
                 </ul>
-                <button class="btn-contract" onclick="selectTier('observatory')">Inquire</button>
+                <button class="btn-contract" onclick="selectTier('downlink')">Inquire</button>
             </div>
             
             <div class="price-card enterprise">
-                <div class="tier-label">Corporate / Fleet</div>
-                <h3>Enterprise</h3>
+                <div class="badge">MOST POPULAR</div>
+                <div class="tier-label">Flight Software</div>
+                <h3>ORBITAL</h3>
                 <div class="price">CONTACT</div>
                 <ul class="features-list">
-                    <li>Unlimited Constellation Licensing</li>
-                    <li>Real-time Edge Deployment</li>
-                    <li>Hardware Acceleration Support</li>
-                    <li>Dedicated Signal Engineer</li>
+                    <li>Edge/On-Board Inference</li>
+                    <li>Quantized (int8) Weights</li>
+                    <li>Saves 90% Downlink Bandwidth</li>
+                    <li>Real-Time Star Tracking</li>
                 </ul>
-                <button class="btn-contract" onclick="selectTier('enterprise')">Acquire License</button>
+                <button class="btn-contract" onclick="selectTier('orbital')">Acquire License</button>
             </div>
 
             <div class="price-card">
                 <div class="tier-label">Defense / Gov</div>
-                <h3>Strategic</h3>
+                <h3>CONSTELLATION</h3>
                 <div class="price">CONTACT</div>
                 <ul class="features-list">
-                    <li>Air-Gapped Local Deployment</li>
-                    <li>Custom Waveform Training</li>
+                    <li>Air-Gapped Deployment</li>
+                    <li>Rad-Hardened Logic Safety</li>
                     <li>ITAR / Classified Compliance</li>
-                    <li>Mission-Critical 24/7 SLA</li>
+                    <li>Source Code Escrow</li>
                 </ul>
-                <button class="btn-contract" onclick="selectTier('strategic')">Briefing</button>
+                <button class="btn-contract" onclick="selectTier('constellation')">Briefing</button>
             </div>
         </div>
     </div>
@@ -340,9 +341,9 @@ HERO_TEMPLATE = """
                 <input type="email" id="contactEmail" placeholder="Official Contact Email" required>
                 <select id="tierSelector" required>
                     <option value="" disabled selected>Select Licensing Track</option>
-                    <option value="observatory">Observatory (Custom)</option>
-                    <option value="enterprise">Enterprise Fleet (Custom)</option>
-                    <option value="strategic">Strategic / Defense (Custom)</option>
+                    <option value="downlink">Downlink (Ground Station)</option>
+                    <option value="orbital">Orbital (Flight Software)</option>
+                    <option value="constellation">Constellation (Defense/Gov)</option>
                 </select>
                 <textarea id="contactDesc" rows="4" placeholder="Brief description of signal environment and hardware..."></textarea>
                 <button type="submit" class="btn-contract" id="submitBtn">Submit for Review</button>

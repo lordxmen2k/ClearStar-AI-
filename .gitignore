@@ -26,10 +26,10 @@
 *.exr
 *.jpg
 *.png
+!background.png
 *.zip
 *.tar
 *.gz
-
 # Ignore system/environment folders even if they contain .py files
 __pycache__/
 *.py[cod]
@@ -43,3 +43,5 @@ venv/
 Backup/
 wandb/
 dist/
+
+/Github - Temporary Personal Access Token.txt
